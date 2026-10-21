@@ -1,0 +1,286 @@
+/* Shapeo Studio: minimal, spec-sheet style.
+   Display: Space Grotesk. Labels: JetBrains Mono. Reading text: the system font.
+   Both fonts are self-hosted under the SIL Open Font License (fonts/*-OFL.txt). */
+
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("fonts/SpaceGrotesk.ttf") format("truetype");
+  font-weight: 300 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("fonts/JetBrainsMono.ttf") format("truetype");
+  font-weight: 100 800;
+  font-display: swap;
+}
+
+:root {
+  --bg: #0d1018;
+  --bg-raised: #131826;
+  --text: #e9e6df;
+  --muted: #8d93a3;
+  --faint: #5b6172;
+  --line: rgba(233, 230, 223, 0.09);
+  --dot: rgba(233, 230, 223, 0.07);
+  --accent: #f4cf6e;
+  --focus: #8fb4ff;
+
+  /* The game's twelve crystal colours, in order. */
+  --c0: #b81d3a; --c1: #3b82f6; --c2: #ffd84a; --c3: #1fae5b;
+  --c4: #c39af7; --c5: #f2711c; --c6: #6fe3e8; --c7: #f77fc7;
+  --c8: #eef1f6; --c9: #8fcc45; --c10: #e8c49a; --c11: #3a2fa0;
+
+  --display: "Space Grotesk", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+  --body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --measure: 68ch;
+  --page: 1040px;
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #f4f2ed;
+    --bg-raised: #fbfaf7;
+    --text: #16181d;
+    --muted: #5d6270;
+    --faint: #8a8f9b;
+    --line: rgba(22, 24, 29, 0.10);
+    --dot: rgba(22, 24, 29, 0.08);
+    --accent: #8a5d0c;
+    --focus: #2f5bd3;
+    --c8: #d9dde5;
+    color-scheme: light;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  background-image: radial-gradient(var(--dot) 1px, transparent 1.2px);
+  background-size: 24px 24px;
+  color: var(--text);
+  font-family: var(--body);
+  font-size: 17px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--faint);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  transition: text-decoration-color 0.15s, color 0.15s;
+}
+a:hover { text-decoration-color: var(--accent); color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 2px; }
+
+.wrap {
+  max-width: var(--page);
+  margin: 0 auto;
+  padding: 0 16px;
+}
+@media (min-width: 720px) { .wrap { padding: 0 32px; } }
+
+/* --- Top bar ------------------------------------------------------------------ */
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--line);
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 17px;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+.brand:hover { color: var(--text); }
+.mark { display: block; width: 22px; height: 16px; }
+.nav { display: flex; gap: 20px; font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; }
+.nav a { color: var(--muted); text-decoration: none; }
+.nav a:hover { color: var(--accent); }
+
+/* --- Type --------------------------------------------------------------------- */
+
+.label {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  margin: 0 0 16px;
+}
+h1, h2, h3 { font-family: var(--display); letter-spacing: -0.02em; line-height: 1.1; margin: 0; }
+h1 { font-size: clamp(40px, 7vw, 76px); font-weight: 600; }
+h2 { font-size: clamp(26px, 3.4vw, 36px); font-weight: 600; }
+h3 { font-size: 19px; font-weight: 600; }
+.lede { font-size: clamp(18px, 2vw, 21px); color: var(--muted); max-width: 40ch; margin: 24px 0 0; }
+
+/* The twelve crystal colours as a thin strip. */
+.palette {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  height: 4px;
+  margin: 56px 0 0;
+  border-radius: 2px;
+  overflow: hidden;
+}
+.palette span:nth-child(1) { background: var(--c0); }
+.palette span:nth-child(2) { background: var(--c1); }
+.palette span:nth-child(3) { background: var(--c2); }
+.palette span:nth-child(4) { background: var(--c3); }
+.palette span:nth-child(5) { background: var(--c4); }
+.palette span:nth-child(6) { background: var(--c5); }
+.palette span:nth-child(7) { background: var(--c6); }
+.palette span:nth-child(8) { background: var(--c7); }
+.palette span:nth-child(9) { background: var(--c8); }
+.palette span:nth-child(10) { background: var(--c9); }
+.palette span:nth-child(11) { background: var(--c10); }
+.palette span:nth-child(12) { background: var(--c11); }
+
+/* --- Home sections -------------------------------------------------------------- */
+
+.hero { padding: clamp(64px, 12vw, 128px) 0 0; }
+
+.section { padding: 72px 0 0; }
+.section-head {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  padding-bottom: 16px;
+  margin-bottom: 32px;
+  border-bottom: 1px solid var(--line);
+}
+.section-head .label { margin: 0; }
+
+.project {
+  display: grid;
+  gap: 40px;
+  align-items: center;
+}
+@media (min-width: 820px) { .project { grid-template-columns: 1fr 1fr; gap: 56px; } }
+
+.project p { margin: 16px 0 0; max-width: 46ch; }
+
+.specs {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 8px 24px;
+  margin: 28px 0 0;
+  padding: 20px 0 0;
+  border-top: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 13px;
+}
+.specs dt { color: var(--faint); text-transform: uppercase; letter-spacing: 0.08em; font-size: 12px; padding-top: 1px; }
+.specs dd { margin: 0; }
+.status::before {
+  content: "";
+  display: inline-block;
+  width: 7px; height: 7px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  vertical-align: 1px;
+}
+
+.links { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 24px 0 0; font-family: var(--mono); font-size: 13px; }
+
+/* Two phone frames, slightly overlapped. */
+.devices {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  padding: 8px 0 24px;
+}
+.phone {
+  width: min(44%, 216px);
+  aspect-ratio: 9 / 16;
+  border-radius: 22px;
+  padding: 6px;
+  background: #05070c;
+  box-shadow: 0 0 0 1px var(--line), 0 24px 48px -24px rgba(0, 0, 0, 0.6);
+}
+.phone img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 16px; }
+.phone + .phone { margin-left: -6%; transform: translateY(32px); }
+
+.contact { font-family: var(--display); font-size: clamp(22px, 3vw, 30px); font-weight: 500; letter-spacing: -0.01em; margin: 0; word-break: break-word; }
+
+/* --- Footer ------------------------------------------------------------------- */
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin: 96px 0 0;
+  padding: 24px 0 40px;
+  border-top: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--faint);
+}
+.foot nav { display: flex; gap: 20px; }
+.foot a { color: var(--muted); text-decoration: none; }
+.foot a:hover { color: var(--accent); }
+
+/* --- Documents (privacy policy, terms) ------------------------------------------ */
+
+.doc { max-width: var(--measure); padding: 64px 0 0; }
+.doc h1 { font-size: clamp(34px, 5vw, 52px); }
+.doc .meta { font-family: var(--mono); font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin: 20px 0 0; }
+.doc .intro { font-size: 18px; margin: 32px 0 0; }
+
+.toc {
+  margin: 40px 0 0;
+  padding: 20px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 13px;
+}
+/* One column on phones; on wider screens, two columns filled top to bottom
+   (each list sets --rows to half its length, rounded up). */
+.toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px 32px; }
+@media (min-width: 640px) {
+  .toc ol { grid-auto-flow: column; grid-template-rows: repeat(var(--rows, 6), auto); }
+}
+.toc li { margin: 0; }
+.toc a { text-decoration: none; color: var(--muted); }
+.toc a:hover { color: var(--accent); }
+.toc .num { color: var(--faint); margin-right: 10px; }
+
+.doc h2 { font-size: 22px; letter-spacing: -0.01em; margin: 56px 0 12px; scroll-margin-top: 24px; display: flex; gap: 14px; align-items: baseline; }
+.doc h2 .num { font-family: var(--mono); font-size: 13px; font-weight: 500; color: var(--faint); letter-spacing: 0; }
+.doc p, .doc li { color: var(--text); }
+.doc ul { padding-left: 20px; }
+.doc li { margin: 6px 0; }
+.doc li::marker { color: var(--faint); }
+.doc strong { font-weight: 600; }
+
+.doc table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 15px; }
+.doc th, .doc td { text-align: left; vertical-align: top; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); }
+.doc th { font-family: var(--mono); font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; color: var(--faint); }
+.table-scroll { overflow-x: auto; }
+
+/* --- 404 ------------------------------------------------------------------------ */
+
+.notfound { padding: clamp(80px, 16vw, 160px) 0 0; }
+.notfound p { color: var(--muted); margin: 20px 0 0; }
