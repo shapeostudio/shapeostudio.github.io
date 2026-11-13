@@ -27,7 +27,7 @@
 
     <main class="doc">
     <h1>Privacy Policy</h1>
-    <p class="meta">Crystal Sort &middot; Effective EFFECTIVE_DATE</p>
+    <p class="meta">Crystal Sort &middot; Effective 13 November 2026</p>
 
     <p class="intro">Crystal Sort is a puzzle game by Shapeo Studio ("we", "us"). This policy explains what information the game uses, who it is shared with, and the choices you have. The game has no accounts and no sign-in, and we do not run our own servers that collect your data.</p>
 
@@ -50,17 +50,17 @@
 
     <!--
       Keep this policy in step with the game. Update it, and the Google Play Data safety
-      form, whenever you add or change an SDK. In particular, when an analytics or crash
-      reporting service (e.g. Firebase) is added, replace the "Analytics" section below
-      with what it collects, add it to the table in section 5, and update the sentence
-      under that table that names who data is shared with.
+      form, whenever you add or change an SDK. Section 4 describes GameAnalytics as the
+      game sends it (autoload/analytics.gd in the game: progression, coin, ad, purchase and
+      design events, off when Settings -> Share usage data is off); keep it, the table in
+      section 5 and the sentence under that table in step with that file.
       The consent and opt-out text in section 2 relies on the European regulations (GDPR)
       message, and the US state regulations message if used, being published in AdMob ->
       Privacy & messaging, and on the in-game Settings -> Privacy options row.
     -->
 
     <h2 id="information-stored-on-your-device"><span class="num">01</span>Information stored on your device</h2>
-    <p>The game saves your progress on your device: levels completed and stars, coins, items you own or have chosen (crystal sets, stands, themes), your settings, and whether you have bought Remove ads or other in-app products. This information stays on your device and is not sent to us.</p>
+    <p>The game saves your progress on your device: levels completed and stars, coins, items you own or have chosen (crystal sets, stands, themes), your settings, and whether you have bought Remove ads or other in-app products. This save stays on your device and is not sent to us. Separately, the game sends anonymous gameplay statistics to our analytics provider, as described in section 4, unless you turn this off.</p>
     <p>If Android backup is turned on for your Google account, Android may back up this save to your Google account so it can be restored on a new phone or after reinstalling. This backup is managed by Google under your Google account settings; we cannot access it.</p>
 
     <h2 id="advertising-google-admob"><span class="num">02</span>Advertising (Google AdMob)</h2>
@@ -80,21 +80,33 @@
     <p>Purchases such as coin packs and Remove ads are processed by Google Play. We do not receive or store your payment details (such as card numbers). The game receives confirmation of the purchase from Google Play (the product and a purchase reference) so it can deliver what you bought and restore it later. Google's handling of purchase information is described in the Google Play Terms of Service and Google's Privacy Policy.</p>
 
     <h2 id="analytics"><span class="num">04</span>Analytics</h2>
-    <p>Crystal Sort does not currently use a separate analytics service. If we add one to help us improve the game, we will update this policy first.</p>
+    <p>To understand how the game is played and improve it (for example, which levels are too hard, or whether players return), the game sends gameplay statistics to GameAnalytics, an analytics service for games. These include:</p>
+    <ul>
+      <li>levels and daily puzzles started, finished or restarted, with the number of moves, time taken and boosters used;</li>
+      <li>coins earned and spent, and on what (for example a booster or a crystal set);</li>
+      <li>ads shown and reward ads watched;</li>
+      <li>in-app purchases made (the product, price and currency, not your payment details);</li>
+      <li>other actions in the game, such as opening the World Map or choosing a crystal set;</li>
+      <li>device and app information (device model, operating system, language, app version, connection type), approximate location (country, derived from your IP address), and session start and length;</li>
+      <li>identifiers: one created at random for your installation of the game, your device's advertising ID (unless you have deleted it or opted out of personalised ads in your device settings, in which case it is not available), and Android's app set ID, which is shared only among apps from the same developer.</li>
+    </ul>
+    <p>These statistics are not linked to your name, email or Google account, and we use them only to improve the game, not to show you ads. You can stop them being sent at any time in the game under Settings &rarr; Share usage data. GameAnalytics' handling of this information is described in its privacy policy: <a href="https://gameanalytics.com/privacy">gameanalytics.com/privacy</a>.</p>
 
     <h2 id="who-information-is-shared-with"><span class="num">05</span>Who information is shared with</h2>
     <div class="table-scroll"><table>
       <tr><th>Service</th><th>Purpose</th><th>Information</th></tr>
       <tr><td>Google AdMob</td><td>Showing and measuring ads, fraud prevention</td><td>Advertising ID, device and app information, approximate location (IP), ad interactions</td></tr>
       <tr><td>Google Play Billing</td><td>Processing in-app purchases</td><td>Purchase details; payment is handled entirely by Google</td></tr>
+      <tr><td>GameAnalytics</td><td>Gameplay statistics, to improve the game</td><td>Gameplay events, device and app information, approximate location (country), a random installation identifier, advertising ID, app set ID</td></tr>
     </table></div>
     <p>We do not sell your personal information for money, and we do not share it with anyone other than the services above. Google may use advertising data as described in its own policies. Some privacy laws treat personalised advertising as "selling" or "sharing" personal information; you can opt out of personalised ads at any time as described in section 7.</p>
-    <p>Google may process this information on servers in countries other than your own, including the United States, with the safeguards described in Google's Privacy Policy.</p>
+    <p>Google and GameAnalytics may process this information on servers in countries other than your own, including the United States, with the safeguards described in their privacy policies.</p>
 
     <h2 id="data-retention-and-deletion"><span class="num">06</span>Data retention and deletion</h2>
     <ul>
       <li><strong>Game save:</strong> kept on your device until you uninstall the game or clear its data, which deletes it. A backup in your Google account (if Android backup is on) can be managed or deleted in your Google account settings.</li>
       <li><strong>Advertising data:</strong> held by Google under its own retention policies. You can reset or delete your advertising ID, or opt out of personalised ads, in your device settings (on most Android phones: Settings &rarr; Google &rarr; Ads, or Settings &rarr; Privacy &rarr; Ads).</li>
+      <li><strong>Gameplay statistics:</strong> held by GameAnalytics on our behalf under its retention policies. Turning off Settings &rarr; Share usage data stops new statistics being sent; contact us to ask for the statistics already sent to be deleted.</li>
       <li><strong>Purchase records:</strong> kept by Google Play as part of your Google account.</li>
       <li><strong>Emails you send us:</strong> kept only as long as needed to answer you. Ask us and we will delete them.</li>
     </ul>
@@ -103,6 +115,7 @@
     <h2 id="your-choices-and-rights"><span class="num">07</span>Your choices and rights</h2>
     <ul>
       <li>Change your ad consent in the game under Settings &rarr; Privacy options (where required).</li>
+      <li>Stop gameplay statistics being sent in the game under Settings &rarr; Share usage data.</li>
       <li>Reset or delete your advertising ID, or turn off personalised ads, in your device settings.</li>
       <li>Remove ads between levels with the Remove ads purchase. Reward ads stay optional.</li>
       <li>Depending on where you live (for example under the GDPR in Europe or privacy laws in some US states and other countries), you may have rights to access, correct or delete personal information, or to object to its use. Contact us to make a request; requests about advertising data are handled by Google.</li>
@@ -112,7 +125,7 @@
     <p>Crystal Sort is intended for players aged 13 and over and is not directed at children under 13. We do not knowingly collect personal information from children under 13. If you believe a child has provided personal information, contact us and we will help.</p>
 
     <h2 id="security"><span class="num">09</span>Security</h2>
-    <p>Your game save stays on your device, protected by Android's app storage. Information sent to Google's services travels over encrypted connections.</p>
+    <p>Your game save stays on your device, protected by Android's app storage. Information sent to Google's services and to GameAnalytics travels over encrypted connections.</p>
 
     <h2 id="changes-to-this-policy"><span class="num">10</span>Changes to this policy</h2>
     <p>We may update this policy when the game changes. We will post the new version on this page with a new effective date.</p>
