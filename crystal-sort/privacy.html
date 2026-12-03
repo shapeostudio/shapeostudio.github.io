@@ -37,13 +37,14 @@
         <li><a href="#advertising-google-admob"><span class="num">02</span>Advertising (Google AdMob)</a></li>
         <li><a href="#in-app-purchases-google-play"><span class="num">03</span>In-app purchases (Google Play)</a></li>
         <li><a href="#analytics"><span class="num">04</span>Analytics</a></li>
-        <li><a href="#who-information-is-shared-with"><span class="num">05</span>Who information is shared with</a></li>
-        <li><a href="#data-retention-and-deletion"><span class="num">06</span>Data retention and deletion</a></li>
-        <li><a href="#your-choices-and-rights"><span class="num">07</span>Your choices and rights</a></li>
-        <li><a href="#children"><span class="num">08</span>Children</a></li>
-        <li><a href="#security"><span class="num">09</span>Security</a></li>
-        <li><a href="#changes-to-this-policy"><span class="num">10</span>Changes to this policy</a></li>
-        <li><a href="#contact"><span class="num">11</span>Contact</a></li>
+        <li><a href="#measuring-our-ads-meta"><span class="num">05</span>Measuring our ads (Meta)</a></li>
+        <li><a href="#who-information-is-shared-with"><span class="num">06</span>Who information is shared with</a></li>
+        <li><a href="#data-retention-and-deletion"><span class="num">07</span>Data retention and deletion</a></li>
+        <li><a href="#your-choices-and-rights"><span class="num">08</span>Your choices and rights</a></li>
+        <li><a href="#children"><span class="num">09</span>Children</a></li>
+        <li><a href="#security"><span class="num">10</span>Security</a></li>
+        <li><a href="#changes-to-this-policy"><span class="num">11</span>Changes to this policy</a></li>
+        <li><a href="#contact"><span class="num">12</span>Contact</a></li>
       </ol>
     </nav>
 
@@ -53,14 +54,19 @@
       form, whenever you add or change an SDK. Section 4 describes GameAnalytics as the
       game sends it (autoload/analytics.gd in the game: progression, coin, ad, purchase and
       design events, off when Settings -> Share usage data is off); keep it, the table in
-      section 5 and the sentence under that table in step with that file.
+      section 6 and the sentence under that table in step with that file. Section 5 describes
+      Meta's app events as the game sends them (autoload/meta_sdk.gd: the install, launches,
+      MetaSdk.events(); off with Share usage data, and wherever Google's consent tool applies).
+      Section 4's PostHog paragraph describes autoload/posthog_client.gd: every Analytics event,
+      a random installation ID, the player profile (Analytics.person_properties()), EU hosting;
+      under the same rule as Meta (Analytics.meta_allowed()).
       The consent and opt-out text in section 2 relies on the European regulations (GDPR)
       message, and the US state regulations message if used, being published in AdMob ->
       Privacy & messaging, and on the in-game Settings -> Privacy options row.
     -->
 
     <h2 id="information-stored-on-your-device"><span class="num">01</span>Information stored on your device</h2>
-    <p>The game saves your progress on your device: levels completed and stars, coins, items you own or have chosen (crystal sets, stands, themes), your settings, and whether you have bought Remove ads or other in-app products. This save stays on your device and is not sent to us. Separately, the game sends anonymous gameplay statistics to our analytics provider, as described in section 4, unless you turn this off.</p>
+    <p>The game saves your progress on your device: levels completed and stars, coins, items you own or have chosen (crystal sets, stands, themes), your settings, and whether you have bought Remove ads or other in-app products. This save stays on your device and is not sent to us. Separately, the game sends gameplay statistics to our analytics providers, as described in section 4, and, outside Europe, a few events to Meta to measure our ads, as described in section 5, unless you turn this off.</p>
     <p>If Android backup is turned on for your Google account, Android may back up this save to your Google account so it can be restored on a new phone or after reinstalling. This backup is managed by Google under your Google account settings; we cannot access it.</p>
 
     <h2 id="advertising-google-admob"><span class="num">02</span>Advertising (Google AdMob)</h2>
@@ -90,47 +96,65 @@
       <li>device and app information (device model, operating system, language, app version, connection type), approximate location (country, derived from your IP address), and session start and length;</li>
       <li>identifiers: one created at random for your installation of the game, your device's advertising ID (unless you have deleted it or opted out of personalised ads in your device settings, in which case it is not available), and Android's app set ID, which is shared only among apps from the same developer.</li>
     </ul>
-    <p>These statistics are not linked to your name, email or Google account, and we use them only to improve the game, not to show you ads. You can stop them being sent at any time in the game under Settings &rarr; Share usage data. GameAnalytics' handling of this information is described in its privacy policy: <a href="https://gameanalytics.com/privacy">gameanalytics.com/privacy</a>.</p>
+    <p>Outside the European Economic Area, the United Kingdom and Switzerland, the game also sends the same gameplay events to PostHog, an analytics service whose servers for our project are in the European Union. PostHog lets us follow how one installation of the game plays over time, for example where a player gets stuck or which reward they skip, so we can fix those parts of the game. Besides the events listed above, it receives:</p>
+    <ul>
+      <li>an identifier created at random for your installation of the game (not your advertising ID, which PostHog does not receive);</li>
+      <li>where you are in the game: the highest level reached, your coin balance, whether you have bought Remove ads, and the crystal set and theme you use;</li>
+      <li>device and app information (device model, operating system, language, screen size, app version), and approximate location (country), which PostHog derives from your IP address.</li>
+    </ul>
+    <p>These statistics are not linked to your name, email or Google account, and we use them only to improve the game, not to show you ads. You can stop them being sent at any time in the game under Settings &rarr; Share usage data; this stops both GameAnalytics and PostHog. GameAnalytics' handling of this information is described in its privacy policy: <a href="https://gameanalytics.com/privacy">gameanalytics.com/privacy</a>, and PostHog's in its: <a href="https://posthog.com/privacy">posthog.com/privacy</a>.</p>
 
-    <h2 id="who-information-is-shared-with"><span class="num">05</span>Who information is shared with</h2>
+    <h2 id="measuring-our-ads-meta"><span class="num">05</span>Measuring our ads (Meta)</h2>
+    <p>We advertise Crystal Sort on Facebook and Instagram. To learn which of those ads lead people to install and play the game, and to show them to people likely to enjoy it, the game uses Meta's app events SDK. It sends Meta:</p>
+    <ul>
+      <li>that the game was installed and opened, with device and app information (device model, operating system, language, app version) and your IP address;</li>
+      <li>a few milestones: levels completed, finishing the tutorial, painting a piece of a destination's picture, and in-app purchases (the product, price and currency, not your payment details);</li>
+      <li>your device's advertising ID (unless you have deleted it or opted out of personalised ads in your device settings).</li>
+    </ul>
+    <p>Meta may match this with information it already holds, for example to tell us that an install came from one of our ads. We see only totals, never who you are. The game sends nothing to Meta if you turn off Settings &rarr; Share usage data, and nothing at all in the European Economic Area, the United Kingdom or Switzerland. Meta's handling of this information is described in its privacy policy: <a href="https://www.facebook.com/privacy/policy">facebook.com/privacy/policy</a>.</p>
+
+    <h2 id="who-information-is-shared-with"><span class="num">06</span>Who information is shared with</h2>
     <div class="table-scroll"><table>
       <tr><th>Service</th><th>Purpose</th><th>Information</th></tr>
       <tr><td>Google AdMob</td><td>Showing and measuring ads, fraud prevention</td><td>Advertising ID, device and app information, approximate location (IP), ad interactions</td></tr>
       <tr><td>Google Play Billing</td><td>Processing in-app purchases</td><td>Purchase details; payment is handled entirely by Google</td></tr>
       <tr><td>GameAnalytics</td><td>Gameplay statistics, to improve the game</td><td>Gameplay events, device and app information, approximate location (country), a random installation identifier, advertising ID, app set ID</td></tr>
+      <tr><td>PostHog</td><td>Gameplay statistics per installation, to improve the game (not in Europe)</td><td>Gameplay events, progress in the game, device and app information, approximate location (country), a random installation identifier</td></tr>
+      <tr><td>Meta</td><td>Measuring our ads on Facebook and Instagram (not in Europe)</td><td>Installs and launches, a few game milestones and purchases, device and app information, IP address, advertising ID</td></tr>
     </table></div>
-    <p>We do not sell your personal information for money, and we do not share it with anyone other than the services above. Google may use advertising data as described in its own policies. Some privacy laws treat personalised advertising as "selling" or "sharing" personal information; you can opt out of personalised ads at any time as described in section 7.</p>
-    <p>Google and GameAnalytics may process this information on servers in countries other than your own, including the United States, with the safeguards described in their privacy policies.</p>
+    <p>We do not sell your personal information for money, and we do not share it with anyone other than the services above. Google may use advertising data as described in its own policies. Some privacy laws treat personalised advertising as "selling" or "sharing" personal information; you can opt out of personalised ads at any time as described in section 8.</p>
+    <p>Google, GameAnalytics and Meta may process this information on servers in countries other than your own, including the United States, with the safeguards described in their privacy policies. PostHog stores our project's data in the European Union.</p>
 
-    <h2 id="data-retention-and-deletion"><span class="num">06</span>Data retention and deletion</h2>
+    <h2 id="data-retention-and-deletion"><span class="num">07</span>Data retention and deletion</h2>
     <ul>
       <li><strong>Game save:</strong> kept on your device until you uninstall the game or clear its data, which deletes it. A backup in your Google account (if Android backup is on) can be managed or deleted in your Google account settings.</li>
       <li><strong>Advertising data:</strong> held by Google under its own retention policies. You can reset or delete your advertising ID, or opt out of personalised ads, in your device settings (on most Android phones: Settings &rarr; Google &rarr; Ads, or Settings &rarr; Privacy &rarr; Ads).</li>
-      <li><strong>Gameplay statistics:</strong> held by GameAnalytics on our behalf under its retention policies. Turning off Settings &rarr; Share usage data stops new statistics being sent; contact us to ask for the statistics already sent to be deleted.</li>
+      <li><strong>Gameplay statistics:</strong> held by GameAnalytics and PostHog on our behalf under their retention policies. Statistics waiting to be sent (for example while you are offline) are kept on your device until they are sent, and deleted if you turn off Share usage data. Turning off Settings &rarr; Share usage data stops new statistics being sent; contact us to ask for the statistics already sent to be deleted.</li>
+      <li><strong>Ad measurement:</strong> held by Meta under its own retention policies. Turning off Settings &rarr; Share usage data stops new events being sent; you can also reset your advertising ID in your device settings. Contact us to ask for the events already sent to be deleted.</li>
       <li><strong>Purchase records:</strong> kept by Google Play as part of your Google account.</li>
       <li><strong>Emails you send us:</strong> kept only as long as needed to answer you. Ask us and we will delete them.</li>
     </ul>
     <p>Because we do not hold your game data on our own servers, there is no account to delete. If you have a question or request about your data, contact us at the address below.</p>
 
-    <h2 id="your-choices-and-rights"><span class="num">07</span>Your choices and rights</h2>
+    <h2 id="your-choices-and-rights"><span class="num">08</span>Your choices and rights</h2>
     <ul>
       <li>Change your ad consent in the game under Settings &rarr; Privacy options (where required).</li>
-      <li>Stop gameplay statistics being sent in the game under Settings &rarr; Share usage data.</li>
+      <li>Stop gameplay statistics, and the events sent to Meta, in the game under Settings &rarr; Share usage data.</li>
       <li>Reset or delete your advertising ID, or turn off personalised ads, in your device settings.</li>
       <li>Remove ads between levels with the Remove ads purchase. Reward ads stay optional.</li>
       <li>Depending on where you live (for example under the GDPR in Europe or privacy laws in some US states and other countries), you may have rights to access, correct or delete personal information, or to object to its use. Contact us to make a request; requests about advertising data are handled by Google.</li>
     </ul>
 
-    <h2 id="children"><span class="num">08</span>Children</h2>
+    <h2 id="children"><span class="num">09</span>Children</h2>
     <p>Crystal Sort is intended for players aged 13 and over and is not directed at children under 13. We do not knowingly collect personal information from children under 13. If you believe a child has provided personal information, contact us and we will help.</p>
 
-    <h2 id="security"><span class="num">09</span>Security</h2>
-    <p>Your game save stays on your device, protected by Android's app storage. Information sent to Google's services and to GameAnalytics travels over encrypted connections.</p>
+    <h2 id="security"><span class="num">10</span>Security</h2>
+    <p>Your game save stays on your device, protected by Android's app storage. Information sent to Google's services, GameAnalytics, PostHog and Meta travels over encrypted connections.</p>
 
-    <h2 id="changes-to-this-policy"><span class="num">10</span>Changes to this policy</h2>
+    <h2 id="changes-to-this-policy"><span class="num">11</span>Changes to this policy</h2>
     <p>We may update this policy when the game changes. We will post the new version on this page with a new effective date.</p>
 
-    <h2 id="contact"><span class="num">11</span>Contact</h2>
+    <h2 id="contact"><span class="num">12</span>Contact</h2>
     <p>Shapeo Studio<br>
     Email: <a href="mailto:shapeostudio99@gmail.com">shapeostudio99@gmail.com</a></p>
     </main>
